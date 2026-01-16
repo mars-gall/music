@@ -1,0 +1,255 @@
+.player-container {
+  width: 100%;
+  max-width: 800px;
+  animation: slideUp 0.6s ease-out;
+}
+
+.player-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  animation: popIn 0.4s ease-out;
+}
+
+.youtube-player-container {
+  width: 100%;
+  padding-top: 56.25%;
+  position: relative;
+  background: #000;
+}
+
+.youtube-player {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.playlist-header {
+  background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+  color: white;
+  padding: 30px;
+  text-align: center;
+}
+
+.playlist-header h2 {
+  font-size: 1.8em;
+  margin-bottom: 8px;
+}
+
+.playlist-header p {
+  opacity: 0.9;
+}
+
+.now-playing {
+  padding: 30px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.now-playing img {
+  width: 150px;
+  height: 150px;
+  border-radius: 12px;
+  object-fit: cover;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.track-info h3 {
+  font-size: 1.5em;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.track-info p {
+  color: #666;
+  font-size: 1em;
+  margin-bottom: 4px;
+}
+
+.track-info .duration {
+  color: #999;
+  font-size: 0.9em;
+  margin-top: 10px;
+}
+
+.player-controls {
+  display: flex;
+  gap: 10px;
+  padding: 20px 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #eee;
+}
+
+.player-controls button {
+  padding: 12px 24px;
+  font-size: 1em;
+  font-weight: 600;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.player-controls button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.6);
+}
+
+.player-controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.play-button {
+  background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%) !important;
+  box-shadow: 0 4px 12px rgba(255, 0, 0, 0.4) !important;
+}
+
+.play-button:hover:not(:disabled) {
+  box-shadow: 0 6px 16px rgba(255, 0, 0, 0.6) !important;
+}
+
+.track-counter {
+  text-align: center;
+  padding: 10px;
+  font-size: 0.9em;
+  color: #999;
+  border-bottom: 1px solid #eee;
+}
+
+.playlist {
+  padding: 20px;
+}
+
+.playlist h4 {
+  margin-bottom: 15px;
+  color: #333;
+  font-size: 1.1em;
+}
+
+.song-list {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.song-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px;
+  border-radius: 8px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.song-item:hover {
+  background: #f5f5f5;
+}
+
+.song-item.active {
+  background: linear-gradient(135deg, rgba(255, 0, 0, 0.1) 0%, rgba(204, 0, 0, 0.1) 100%);
+  border-left: 4px solid #ff0000;
+  padding-left: 11px;
+}
+
+.song-number {
+  color: #999;
+  font-weight: 600;
+  min-width: 30px;
+  text-align: center;
+}
+
+.song-details {
+  flex: 1;
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+}
+
+.song-name {
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.song-artist {
+  font-size: 0.85em;
+  color: #999;
+}
+
+.song-duration {
+  color: #ccc;
+  font-size: 0.9em;
+  min-width: 45px;
+  text-align: right;
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: #ccc;
+  font-size: 1.2em;
+  cursor: pointer;
+  padding: 5px 10px;
+  transition: color 0.2s ease;
+}
+
+.remove-btn:hover {
+  color: #ff0000;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .playlist-header {
+    padding: 20px;
+  }
+
+  .playlist-header h2 {
+    font-size: 1.4em;
+  }
+
+  .now-playing {
+    padding: 20px;
+  }
+
+  .now-playing img {
+    width: 120px;
+    height: 120px;
+  }
+
+  .player-controls {
+    flex-direction: column;
+  }
+
+  .player-controls button {
+    width: 100%;
+  }
+
+  .song-item {
+    flex-wrap: wrap;
+  }
+}
+
